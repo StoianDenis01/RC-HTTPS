@@ -20,7 +20,7 @@ class HttpServer:
         self.tls_ctx = self._build_tls() if cfg.use_tls else None
         self.handler = ConnectionHandler(cfg, self.root, self.tls_ctx)
 
-        # Semafor = contor de "locuri libere". Fiecare conexiune ia un loc cat timp
+        # contor de "locuri libere". Fiecare conexiune ia un loc cat timp
         # e procesata. Cand nu mai sunt locuri, conexiunile noi sunt refuzate.
         # Asa un atacator nu poate crea thread-uri nelimitat (ar epuiza memoria).
         self._slots = threading.BoundedSemaphore(cfg.max_connections)

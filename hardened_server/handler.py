@@ -26,7 +26,7 @@ class ConnectionHandler:
         self.cfg = cfg
         self.root = root                # folderul public, deja cu cale absoluta
         self.tls_ctx = tls_ctx          # None = HTTP simplu, altfel = HTTPS
-        # Obiectele de mai jos sunt PARTAJATE intre toate thread-urile (de aceea au lock-uri)
+        
         self.limiter = RateLimiter(cfg.rate, cfg.burst)
         self.access_log = AccessLog(cfg.log_dir)
         self.form_log = FileLog(cfg.log_dir, "submissions.log")
@@ -75,7 +75,7 @@ class ConnectionHandler:
 
     @staticmethod
     def _close(conn):
-        """Inchidere gratioasa: altfel un RST poate sterge raspunsul de eroare
+        """Inchidere: altfel un RST poate sterge raspunsul de eroare
         cand clientul inca trimitea date pe care nu le-am citit (413, 429...)."""
         try:
             # SHUT_WR = "nu mai trimit nimic": clientul primeste raspunsul complet
