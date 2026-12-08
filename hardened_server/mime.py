@@ -1,4 +1,12 @@
-"""Whitelist de tipuri servite. Orice alta extensie => 404."""
+"""Whitelist de tipuri servite. Orice alta extensie => 404.
+
+Tipul MIME (Content-Type) spune browserului ce a primit: HTML, CSS, imagine etc.
+Un tip gresit poate strica pagina sau chiar crea probleme de securitate.
+
+Securitate: folosim o LISTA DE PERMISIUNI (whitelist). Daca extensia nu e aici
+(de exemplu .py, .env, .sql, .bak), fisierul nu se serveste niciodata, chiar daca
+cineva il pune din greseala in folderul public.
+"""
 
 MIME = {
     ".html": "text/html; charset=utf-8",

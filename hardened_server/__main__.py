@@ -1,4 +1,8 @@
-"""Linia de comanda: python3 -m hardened_server --root public --port 8080"""
+"""Linia de comanda: python3 -m hardened_server --root public --port 8080
+
+Aici doar citim argumentele, pregatim configuratia si pornim serverul.
+Toata logica serverului este in celelalte module.
+"""
 import argparse
 import sys
 
@@ -8,7 +12,7 @@ from .listener import HttpServer
 
 
 def main():
-    d = Config()
+    d = Config()   # valorile implicite, folosite ca default pentru argumente
     ap = argparse.ArgumentParser(prog="hardened_server")
     ap.add_argument("--root", default=d.root)
     ap.add_argument("--host", default=d.host)
@@ -21,11 +25,13 @@ def main():
     ap.add_argument("--log-dir", default=d.log_dir)
     a = ap.parse_args()
 
+    # Validari ale combinatiilor de optiuni
     if bool(a.cert) != bool(a.key):
         sys.exit("Trebuie date si --cert si --key")
     if a.https and a.cert:
         sys.exit("Foloseste fie --https, fie --cert/--key, nu amandoua")
 
+    # --https: generam (sau reutilizam) un certificat self-signed
     if a.https:
         try:
             a.cert, a.key = ensure_self_signed()
@@ -34,12 +40,14 @@ def main():
         print("Certificat self-signed in certs/ (browserul va avertiza: e normal)",
               file=sys.stderr)
 
+    # Portul implicit depinde de protocol: 8080 pentru HTTP, 8443 pentru HTTPS
     port = a.port if a.port is not None else (8443 if a.cert else d.port)
     cfg = Config(root=a.root, host=a.host, port=port, cert=a.cert, key=a.key,
                  log_dir=a.log_dir)
     try:
         server = HttpServer(cfg)
     except (OSError, ValueError) as e:
+        # ex. port ocupat, folder inexistent, certificat invalid
         sys.exit("Eroare la pornire: %s" % e)
 
     if not cfg.use_tls:
@@ -49,7 +57,7 @@ def main():
     try:
         server.serve_forever()
     except KeyboardInterrupt:
-        pass
+        pass            # Ctrl+C = oprire normala
     finally:
         server.shutdown()
 
