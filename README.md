@@ -59,6 +59,14 @@ hardened-http-server/
 └── logs/                     # creat la rulare: access.log, submissions.log
 ```
 
+## Utilizarea instrumentelor AI
+
+Instrumentele AI au fost folosite ca sprijin pentru anumite parti ale implementarii,
+precum si pentru explicarea codului si intelegerea conceptelor folosite in proiect
+(de exemplu socket-uri, HTTP, TLS si OpenSSL). AI-ul a fost utilizat si ca suport
+pentru invatare, nu pentru generarea integrala a proiectului. Sugestiile au fost
+analizate si adaptate la cerintele proiectului.
+
 ## Cerintele proiectului -> unde sunt
 
 | Cerinta | Unde |
